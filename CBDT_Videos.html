@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CBDT Explainer Videos · Income-tax Act, 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary:#1d4ed8;
+  --accent:#b48a3c; --accent-deep:#8a6920;
+  --canvas:#f5f3ee; --canvas-card:#ffffff; --canvas-line:#e9e5dc;
+  --ink:#1a1a1a; --ink-mute:#4a4a4a;
+  --ok:#2F7D3C; --warn:#B8741F;
+  --shadow:0 1px 2px rgba(26,26,26,.04), 0 10px 28px rgba(26,26,26,.07);
+}
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; }
+body {
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--canvas); color:var(--ink);
+  font-size:14.5px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+.page { max-width:1120px; margin:0 auto; padding:32px 28px 80px; }
+
+header.brand {
+  display:grid; grid-template-columns:1fr auto; gap:24px; align-items:end;
+  padding-bottom:22px; border-bottom:2px solid var(--primary); margin-bottom:32px;
+}
+.brand-title h1 {
+  font-family:'Playfair Display',serif; font-weight:600; font-size:32px;
+  color:var(--primary); margin:0 0 6px; letter-spacing:-.015em; line-height:1.1;
+}
+.brand-title .sub { color:var(--ink-mute); font-size:14px; max-width:72ch; }
+.brand-meta { text-align:right; font-size:12px; color:var(--ink-mute); line-height:1.65; }
+.pill {
+  display:inline-block; padding:3px 11px; border-radius:999px;
+  background:var(--primary); color:var(--canvas-card);
+  font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.04em;
+}
+
+.tldr {
+  background:var(--primary);
+  color:var(--canvas-card); border-radius:16px; padding:24px 28px;
+  margin-bottom:32px; box-shadow:var(--shadow);
+  display:grid; grid-template-columns:1.6fr 1fr; gap:28px;
+}
+.tldr h2 {
+  font-family:'Playfair Display',serif; font-weight:600; font-size:18px;
+  color:var(--canvas-card); margin:0 0 8px;
+}
+.tldr p { margin:0 0 6px; font-size:13.5px; line-height:1.6; }
+.tldr code { background:rgba(180,138,60,.28); color:var(--canvas-card); padding:1px 6px; border-radius:3px; font-size:12.5px; }
+.tldr .stats {
+  background:rgba(180,138,60,.20); border:1px solid rgba(180,138,60,.45);
+  border-radius:10px; padding:14px 16px;
+}
+.tldr .stats .stat { display:flex; justify-content:space-between; align-items:baseline; padding:3px 0; }
+.tldr .stats .stat b { font-family:'Playfair Display',serif; color:var(--canvas-card); font-size:18px; }
+.tldr .stats .stat span { font-size:12px; }
+
+.toc {
+  background:var(--canvas-card); border:1px solid var(--canvas-line);
+  border-radius:14px; padding:16px 20px; margin-bottom:28px; box-shadow:var(--shadow);
+}
+.toc h3 {
+  font-family:'Playfair Display',serif; font-weight:600; font-size:14px;
+  color:var(--primary); margin:0 0 10px; letter-spacing:.02em;
+}
+.toc ol { margin:0; padding-left:24px; columns:2; column-gap:32px; }
+.toc li { margin:4px 0; font-size:13px; break-inside:avoid; }
+.toc a { color:var(--ink); text-decoration:none; }
+.toc a:hover { color:var(--accent-deep); }
+
+.videos { display:grid; grid-template-columns:1fr; gap:24px; }
+@media (min-width:880px) { .videos { grid-template-columns:1fr 1fr; } }
+
+article.video-card {
+  background:var(--canvas-card); border:1px solid var(--canvas-line);
+  border-radius:14px; padding:20px 22px; box-shadow:var(--shadow);
+  scroll-margin-top:24px;
+}
+.vcard-head { margin-bottom:14px; }
+.vcard-badge {
+  display:inline-block; padding:3px 11px; border-radius:999px;
+  font-family:'JetBrains Mono',monospace; font-size:10px;
+  letter-spacing:.06em; text-transform:uppercase; font-weight:600;
+}
+.vcard-badge-intro { background:var(--accent); color:var(--ink); }
+.vcard-badge-episode { background:var(--primary); color:var(--canvas-card); }
+.vcard-title {
+  font-family:'Playfair Display',serif; font-weight:600; font-size:18px;
+  color:var(--primary); margin:8px 0 6px; line-height:1.25;
+}
+.vcard-meta { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:0; }
+.meta-pill {
+  font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--ink-mute);
+  background:var(--canvas); padding:2px 8px; border-radius:4px;
+  border:1px solid var(--canvas-line); letter-spacing:.02em;
+}
+.meta-pill-mime { color:var(--accent-deep); }
+
+.vcard-player {
+  border-radius:10px; overflow:hidden; background:#000;
+  aspect-ratio: 16/9; margin-bottom:14px;
+  box-shadow:0 2px 8px rgba(26,26,26,.18);
+}
+.vcard-player video { width:100%; height:100%; display:block; }
+
+.chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+.chip {
+  display:inline-block; padding:4px 10px; border-radius:999px;
+  font-size:11.5px; text-decoration:none; font-weight:500;
+  border:1px solid transparent;
+}
+.chip-identity { background:rgba(47,125,60,.10); color:var(--ok); border-color:rgba(47,125,60,.30); }
+.chip-likely { background:rgba(184,116,31,.10); color:var(--warn); border-color:rgba(184,116,31,.30); }
+/* chip-needs-review: not rendered by current data (all linked_chapters entries
+   are confidence:identity today) - kept for the schema's 3-tier confidence
+   scale. Its rgba(91,98,118) tint is the pre-Q-C original --ink-mute (#5B6276),
+   left as-is since the class is dead CSS, not a token; revisit if a
+   likely/needs-review link ever ships. */
+.chip-needs-review { background:rgba(91,98,118,.10); color:var(--ink-mute); border-color:rgba(91,98,118,.30); }
+.chip:hover { filter:brightness(.95); }
+
+.vcard-foot { padding-top:8px; border-top:1px solid var(--canvas-line); }
+.ext-link {
+  font-size:12px; color:var(--accent-deep); text-decoration:none;
+  font-family:'JetBrains Mono',monospace; letter-spacing:.02em;
+}
+.ext-link:hover { color:var(--primary); }
+
+footer.colophon {
+  margin-top:48px; padding-top:18px; border-top:1px solid var(--canvas-line);
+  display:flex; justify-content:space-between; font-size:12px; color:var(--ink-mute);
+}
+footer.colophon .logo { font-family:'Playfair Display',serif; color:var(--primary); font-weight:600; }
+footer.colophon .logo span { color:var(--accent); }
+
+@media (max-width:760px) { .tldr { grid-template-columns:1fr; } .toc ol { columns:1; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="brand">
+    <div class="brand-title">
+      <h1>CBDT Explainer Videos</h1>
+      <p class="sub">Official video series on the Income-tax Act, 2025. Captured from <code>incometaxindia.gov.in</code>. 1 overview + 7 episodes — act-wide context, not section-specific.</p>
+    </div>
+    <div class="brand-meta">
+      <span class="pill">ITA 2025 Platform</span>
+      <div style="margin-top:8px;">Captured — 02 Dec 2026</div>
+      <div><a href="ITA2025_AsAmended_Consolidated.html" style="color:var(--ink-mute);text-decoration:none;">← Consolidated Reader</a></div>
+    </div>
+  </header>
+
+  <section class="tldr">
+    <div>
+      <h2>What this is</h2>
+      <p>CBDT publishes a short video series introducing the Income-tax Act, 2025 — covering the motivation for replacing the 1961 Act, how it was drafted, what has changed, the new terminology, and what stays the same. Each video is hosted directly on the CBDT site and embedded below.</p>
+      <p>These are <b>act-wide explainers</b>, not section-by-section deep-dives. Where an episode does map to a specific chapter (Episode 6 → Chapter XIX TDS/TCS), a chip below the player links into the consolidated reader.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Overview videos</span><b>1</b></div>
+      <div class="stat"><span>Numbered episodes</span><b>7</b></div>
+      <div class="stat"><span>Total videos</span><b>8</b></div>
+      <div class="stat"><span>Source</span><b style="font-size:11px;font-family:'JetBrains Mono',monospace;">incometaxindia.gov.in</b></div>
+    </div>
+  </section>
+
+  <nav class="toc">
+    <h3>Jump to a video</h3>
+    <ol>
+      <li><a href="#cbdt-video.ita-2025.intro">Overview — A new chapter in Direct Tax administration begins today</a></li>
+      <li><a href="#cbdt-video.ita-2025.ep-1">Episode 1 — Why replace the Income-tax Act, 1961?</a></li>
+      <li><a href="#cbdt-video.ita-2025.ep-2">Episode 2 — What went behind the creation</a></li>
+      <li><a href="#cbdt-video.ita-2025.ep-3">Episode 3 — How much has changed!</a></li>
+      <li><a href="#cbdt-video.ita-2025.ep-4">Episode 4 — consolidation of provisions</a></li>
+      <li><a href="#cbdt-video.ita-2025.ep-5">Episode 5 — Key terminology shift</a></li>
+      <li><a href="#cbdt-video.ita-2025.ep-6">Episode 6 — TDS and TCS provisions</a></li>
+      <li><a href="#cbdt-video.ita-2025.ep-7">Episode 7 — What remains unchanged!</a></li>
+    </ol>
+  </nav>
+
+  <section class="videos">
+
+<article class="video-card" id="cbdt-video.ita-2025.intro">
+  <header class="vcard-head">
+    <span class="vcard-badge vcard-badge-intro">Overview</span>
+    <h2 class="vcard-title">A new chapter in Direct Tax administration begins today</h2>
+    <div class="vcard-meta">
+      <span class="meta-pill">2.8 MB</span>
+      <span class="meta-pill meta-pill-mime">video/mp4</span>
+    </div>
+  </header>
+  <div class="vcard-player">
+    <video controls preload="metadata" playsinline>
+      <source src="https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd" type="video/mp4">
+      Your browser doesn't support HTML5 video. Open the source directly:
+      <a href="https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd" target="_blank" rel="noopener">https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd</a>
+    </video>
+  </div>
+  
+  <footer class="vcard-foot">
+    <a class="ext-link" href="https://www.incometaxindia.gov.in/videos-on-income-tax-act-2025" target="_blank" rel="noopener">
+      Watch on incometaxindia.gov.in ↗
+    </a>
+  </footer>
+</article>
+
+<article class="video-card" id="cbdt-video.ita-2025.ep-1">
+  <header class="vcard-head">
+    <span class="vcard-badge vcard-badge-episode">Episode 1</span>
+    <h2 class="vcard-title">Episode 1: Why replace the Income-tax Act, 1961?</h2>
+    <div class="vcard-meta">
+      <span class="meta-pill">10.1 MB</span>
+      <span class="meta-pill meta-pill-mime">video/mp4</span>
+    </div>
+  </header>
+  <div class="vcard-player">
+    <video controls preload="metadata" playsinline>
+      <source src="https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-1-
+" type="video/mp4">
+      Your browser doesn't support HTML5 video. Open the source directly:
+      <a href="https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-1-
+" target="_blank" rel="noopener">https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-1-
+</a>
+    </video>
+  </div>
+  
+  <footer class="vcard-foot">
+    <a class="ext-link" href="https://www.incometaxindia.gov.in/videos-on-income-tax-act-2025" target="_blank" rel="noopener">
+      Watch on incometaxindia.gov.in ↗
+    </a>
+  </footer>
+</article>
+
+<article class="video-card" id="cbdt-video.ita-2025.ep-2">
+  <header class="vcard-head">
+    <span class="vcard-badge vcard-badge-episode">Episode 2</span>
+    <h2 class="vcard-title">Episode 2: What went behind the creation</h2>
+    <div class="vcard-meta">
+      <span class="meta-pill">9.2 MB</span>
+      <span class="meta-pill meta-pill-mime">video/mp4</span>
+    </div>
+  </header>
+  <div class="vcard-player">
+    <video controls preload="metadata" playsinline>
+      <source src="https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-2-
+" type="video/mp4">
+      Your browser doesn't support HTML5 video. Open the source directly:
+      <a href="https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-2-
+" target="_blank" rel="noopener">https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-2-
+</a>
+    </video>
+  </div>
+  
+  <footer class="vcard-foot">
+    <a class="ext-link" href="https://www.incometaxindia.gov.in/videos-on-income-tax-act-2025" target="_blank" rel="noopener">
+      Watch on incometaxindia.gov.in ↗
+    </a>
+  </footer>
+</article>
+
+<article class="video-card" id="cbdt-video.ita-2025.ep-3">
+  <header class="vcard-head">
+    <span class="vcard-badge vcard-badge-episode">Episode 3</span>
+    <h2 class="vcard-title">Episode 3: How much has changed!</h2>
+    <div class="vcard-meta">
+      <span class="meta-pill">9.2 MB</span>
+      <span class="meta-pill meta-pill-mime">video/mp4</span>
+    </div>
+  </header>
+  <div class="vcard-player">
+    <video controls preload="metadata" playsinline>
+      <source src="https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-3-
+" type="video/mp4">
+      Your browser doesn't support HTML5 video. Open the source directly:
+      <a href="https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-3-
+" target="_blank" rel="noopener">https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-3-
+</a>
+    </video>
+  </div>
+  
+  <footer class="vcard-foot">
+    <a class="ext-link" href="https://www.incometaxindia.gov.in/videos-on-income-tax-act-2025" target="_blank" rel="noopener">
+      Watch on incometaxindia.gov.in ↗
+    </a>
+  </footer>
+</article>
+
+<article class="video-card" id="cbdt-video.ita-2025.ep-4">
+  <header class="vcard-head">
+    <span class="vcard-badge vcard-badge-episode">Episode 4</span>
+    <h2 class="vcard-title">Episode 4: consolidation of provisions</h2>
+    <div class="vcard-meta">
+      <span class="meta-pill">8.1 MB</span>
+      <span class="meta-pill meta-pill-mime">video/mp4</span>
+    </div>
+  </header>
+  <div class="vcard-player">
+    <video controls preload="metadata" playsinline>
+      <source src="https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-4-
+" type="video/mp4">
+      Your browser doesn't support HTML5 video. Open the source directly:
+      <a href="https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-4-
+" target="_blank" rel="noopener">https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-4-
+</a>
+    </video>
+  </div>
+  
+  <footer class="vcard-foot">
+    <a class="ext-link" href="https://www.incometaxindia.gov.in/videos-on-income-tax-act-2025" target="_blank" rel="noopener">
+      Watch on incometaxindia.gov.in ↗
+    </a>
+  </footer>
+</article>
+
+<article class="video-card" id="cbdt-video.ita-2025.ep-5">
+  <header class="vcard-head">
+    <span class="vcard-badge vcard-badge-episode">Episode 5</span>
+    <h2 class="vcard-title">Episode 5: Key terminology shift</h2>
+    <div class="vcard-meta">
+      <span class="meta-pill">7.1 MB</span>
+      <span class="meta-pill meta-pill-mime">video/mp4</span>
+    </div>
+  </header>
+  <div class="vcard-player">
+    <video controls preload="metadata" playsinline>
+      <source src="https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-5-
+" type="video/mp4">
+      Your browser doesn't support HTML5 video. Open the source directly:
+      <a href="https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-5-
+" target="_blank" rel="noopener">https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-5-
+</a>
+    </video>
+  </div>
+  
+  <footer class="vcard-foot">
+    <a class="ext-link" href="https://www.incometaxindia.gov.in/videos-on-income-tax-act-2025" target="_blank" rel="noopener">
+      Watch on incometaxindia.gov.in ↗
+    </a>
+  </footer>
+</article>
+
+<article class="video-card" id="cbdt-video.ita-2025.ep-6">
+  <header class="vcard-head">
+    <span class="vcard-badge vcard-badge-episode">Episode 6</span>
+    <h2 class="vcard-title">Episode 6: TDS and TCS provisions</h2>
+    <div class="vcard-meta">
+      <span class="meta-pill">6.8 MB</span>
+      <span class="meta-pill meta-pill-mime">video/mp4</span>
+    </div>
+  </header>
+  <div class="vcard-player">
+    <video controls preload="metadata" playsinline>
+      <source src="https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-6-
+" type="video/mp4">
+      Your browser doesn't support HTML5 video. Open the source directly:
+      <a href="https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-6-
+" target="_blank" rel="noopener">https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-6-
+</a>
+    </video>
+  </div>
+  <div class="chips"><a class="chip chip-identity" href="ITA2025_AsAmended_Consolidated.html#ita-2025-ch-XIX" title="Episode 6 is the dedicated TDS / TCS explainer; Chapter XIX is the &#x27;Collection And Recovery Of Tax&#x27; chapter (carries §§390s).">Chapter XIX · Collection And Recovery Of Tax</a></div>
+  <footer class="vcard-foot">
+    <a class="ext-link" href="https://www.incometaxindia.gov.in/videos-on-income-tax-act-2025" target="_blank" rel="noopener">
+      Watch on incometaxindia.gov.in ↗
+    </a>
+  </footer>
+</article>
+
+<article class="video-card" id="cbdt-video.ita-2025.ep-7">
+  <header class="vcard-head">
+    <span class="vcard-badge vcard-badge-episode">Episode 7</span>
+    <h2 class="vcard-title">Episode 7: What remains unchanged!</h2>
+    <div class="vcard-meta">
+      <span class="meta-pill">7.1 MB</span>
+      <span class="meta-pill meta-pill-mime">video/mp4</span>
+    </div>
+  </header>
+  <div class="vcard-player">
+    <video controls preload="metadata" playsinline>
+      <source src="https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-7-" type="video/mp4">
+      Your browser doesn't support HTML5 video. Open the source directly:
+      <a href="https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-7-" target="_blank" rel="noopener">https://www.incometaxindia.gov.in/documents/d/guest/getxtwittervideo-hd-7-</a>
+    </video>
+  </div>
+  
+  <footer class="vcard-foot">
+    <a class="ext-link" href="https://www.incometaxindia.gov.in/videos-on-income-tax-act-2025" target="_blank" rel="noopener">
+      Watch on incometaxindia.gov.in ↗
+    </a>
+  </footer>
+</article>
+  </section>
+
+  <footer class="colophon">
+    <span class="logo">ITA 2025 Platform</span>
+    <span>Pairs with the <a href="ITA2025_AsAmended_Consolidated.html" style="color:var(--ink-mute);">Consolidated Reader</a> · refreshed 02 Dec 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
